@@ -1,0 +1,10 @@
+160 pontos a visitar (40 por região) + origem
+Psi_ref (2-opt) = 1624.74; Psi_aceitavel = 3655.66
+n_st=3 Ne=0: Psi final = 10703.37
+n_st=3 Ne=1: Psi final = 4668.72
+n_st=3 Ne=5: Psi final = 3605.60
+n_st=3 Ne=10: Psi final = 3189.66
+n_st=3 Ne=0: {"sucessos": 0, "R": 30, "psi_media": 10300.742785032058, "psi_dp": 377.9364898519188, "psi_min": 9333.057079258697, "psi_max": 11063.122477898309, "tempo_medio_s": 5.569529743345144}
+n_st=3 Ne=1: {"sucessos": 0, "R": 30, "psi_media": 4448.082997095831, "psi_dp": 328.5819711463193, "psi_min": 3658.323971367574, "psi_max": 5321.215260436642, "tempo_medio_s": 5.530253263345609}
+n_st=3 Ne=5: {"sucessos": 26, "R": 30, "psi_media": 3659.6173607560268, "psi_dp": 64.34468709994127, "psi_min": 3591.790069201906, "psi_max": 3987.6057119371762, "tempo_medio_s": 3.295137373326967, "moda_ger": 1554, "freq_moda": 1, "moda_classe_100": [1900, 1999], "freq_classe": 3, "ger_media": 2839.5384615384614, "ger_mediana": 2868.0, "ger_min": 1554, "ger_max": 4766}
+n_st=3 Ne=10: {"sucessos": 29, "R": 30, "psi_media": 3646.813962600718, "psi_dp": 32.45522029482909, "psi_min": 3562.1807188759394, "psi_max": 3784.781194166526, "tempo_medio_s": 2.112529843339386, "moda_ger": 1002, "freq_moda": 1, "moda_classe_100": [1100, 1199], "freq_classe": 4, "ger_media": 1918.3103448275863, "ger_mediana": 1822.0, "ger_min": 1002, "ger_max": 3678}
