@@ -339,6 +339,43 @@ def _configurar_eixo_y(ax, valores, f_otimo):
         ax.set_yticks(ticks)
 
 
+def _desenha_hiperparametros(ax, res, fontsize_leg=6.8, fontsize_lbl=8,
+                             fontsize_tit=9, fontsize_tick=8):
+    """Desenha sensibilidade de f(x) mediano a epsilon (HC) e sigma (LRS)."""
+    eps_g = res["eps_grade"]
+    sig_g = res["sigma_grade"]
+    med_hc = [res["HC"][str(e)]["mediana"] for e in eps_g]
+    med_lrs = [res["LRS"][str(s)]["mediana"] for s in sig_g]
+
+    ax.plot(eps_g, med_hc, "o-", lw=1.2, ms=4, label=r"HC ($\varepsilon$)")
+    ax.plot(sig_g, med_lrs, "s--", lw=1.2, ms=4, label=r"LRS ($\sigma$)")
+    ax.axhline(res["f_otimo"], color="r", ls="--", lw=1.1, zorder=5, label="ótimo")
+
+    _configurar_eixo_y(ax, med_hc + med_lrs, res["f_otimo"])
+    ax.set_xlabel(r"$\varepsilon$ (HC) ou $\sigma$ (LRS)", fontsize=fontsize_lbl)
+    ax.tick_params(labelsize=fontsize_tick)
+    ax.grid(alpha=0.25, lw=0.5)
+    ax.legend(fontsize=fontsize_leg, loc="best")
+
+
+def _desenha_convergencia(ax, res, fontsize_leg=6.5, fontsize_lbl=8,
+                          fontsize_tit=9, fontsize_tick=8):
+    """Desenha evolução mediana de f(x) ao longo das iterações."""
+    c = res["curvas_mediana"]
+    its = np.arange(len(c["HC"]))
+    ax.plot(its, c["HC"], lw=1.2, label=rf"HC ($\varepsilon$={res['eps_otimo']:g})")
+    ax.plot(its, c["LRS"], lw=1.2, label=rf"LRS ($\sigma$={res['sigma_otimo']:g})")
+    ax.plot(its, c["GRS"], lw=1.2, label="GRS")
+    ax.axhline(res["f_otimo"], color="r", ls="--", lw=1.1, zorder=5, label="ótimo")
+
+    todos = c["HC"] + c["LRS"] + c["GRS"]
+    _configurar_eixo_y(ax, todos, res["f_otimo"])
+    ax.set_xlabel("iteração", fontsize=fontsize_lbl)
+    ax.tick_params(labelsize=fontsize_tick)
+    ax.grid(alpha=0.25, lw=0.5)
+    ax.legend(fontsize=fontsize_leg, loc="best")
+
+
 def plotar_hiperparametros(resultados_lista, arq_saida):
     """Plota mediana de f(x) em função de epsilon (HC) e sigma (LRS)."""
     n_probs = len(resultados_lista)
@@ -347,22 +384,8 @@ def plotar_hiperparametros(resultados_lista, arq_saida):
         axs = [axs]
 
     for ax, res in zip(axs, resultados_lista):
-        eps_g = res["eps_grade"]
-        sig_g = res["sigma_grade"]
-        med_hc = [res["HC"][str(e)]["mediana"] for e in eps_g]
-        med_lrs = [res["LRS"][str(s)]["mediana"] for s in sig_g]
-
-        ax.plot(eps_g, med_hc, "o-", lw=1.2, ms=4, label=r"HC ($\varepsilon$)")
-        ax.plot(sig_g, med_lrs, "s--", lw=1.2, ms=4, label=r"LRS ($\sigma$)")
-        ax.axhline(res["f_otimo"], color="r", ls="--", lw=1.1, zorder=5, label="ótimo")
-
-        _configurar_eixo_y(ax, med_hc + med_lrs, res["f_otimo"])
-
-        ax.set_xlabel(r"hiperparâmetro ($\varepsilon$ ou $\sigma$)", fontsize=8)
+        _desenha_hiperparametros(ax, res)
         ax.set_title(f"{res['id']} ({res['tipo']})", fontsize=9)
-        ax.tick_params(labelsize=8)
-        ax.grid(alpha=0.25, lw=0.5)
-        ax.legend(fontsize=6.8, loc="best")
 
     axs[0].set_ylabel("f(x) final (mediana)", fontsize=8)
     fig.tight_layout()
@@ -378,23 +401,30 @@ def plotar_convergencia(resultados_lista, arq_saida):
         axs = [axs]
 
     for ax, res in zip(axs, resultados_lista):
-        c = res["curvas_mediana"]
-        its = np.arange(len(c["HC"]))
-        ax.plot(its, c["HC"], lw=1.2, label=rf"HC ($\varepsilon$={res['eps_otimo']:g})")
-        ax.plot(its, c["LRS"], lw=1.2, label=rf"LRS ($\sigma$={res['sigma_otimo']:g})")
-        ax.plot(its, c["GRS"], lw=1.2, label="GRS")
-        ax.axhline(res["f_otimo"], color="r", ls="--", lw=1.1, zorder=5, label="ótimo")
-
-        todos = c["HC"] + c["LRS"] + c["GRS"]
-        _configurar_eixo_y(ax, todos, res["f_otimo"])
-
-        ax.set_xlabel("iteração", fontsize=8)
+        _desenha_convergencia(ax, res)
         ax.set_title(f"{res['id']} ({res['tipo']})", fontsize=9)
-        ax.tick_params(labelsize=8)
-        ax.grid(alpha=0.25, lw=0.5)
-        ax.legend(fontsize=6.5, loc="best")
 
     axs[0].set_ylabel("melhor f(x) (mediana)", fontsize=8)
+    fig.tight_layout()
+    fig.savefig(arq_saida, dpi=200)
+    plt.close(fig)
+
+
+def plotar_funcao(res, arq_saida):
+    """Plota figura 1x2 (sensibilidade + convergência) para uma função, em 1 coluna IEEE."""
+    fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.85))
+    _desenha_hiperparametros(
+        axs[0], res, fontsize_leg=7.8, fontsize_lbl=9, fontsize_tit=10, fontsize_tick=8.5
+    )
+    axs[0].set_title("Sensibilidade", fontsize=10)
+    axs[0].set_ylabel("f(x) final (mediana)", fontsize=9)
+
+    _desenha_convergencia(
+        axs[1], res, fontsize_leg=7.5, fontsize_lbl=9, fontsize_tit=10, fontsize_tick=8.5
+    )
+    axs[1].set_title("Convergência mediana", fontsize=10)
+    axs[1].set_ylabel("melhor f(x) (mediana)", fontsize=9)
+
     fig.tight_layout()
     fig.savefig(arq_saida, dpi=200)
     plt.close(fig)

@@ -5,8 +5,8 @@ nenhuma biblioteca com os algoritmos prontos).
 
 | Arquivo | Função / Conteúdo | Saídas |
 |---|---|---|
-| `algoritmos.py` | Módulo reutilizável com Hill Climbing (`hill_climbing`), Local Random Search (`local_random_search`), Global Random Search (`global_random_search`), restrição de caixa (`restringe_caixa`), parada antecipada, cálculo da moda (`moda_continua`) e geração de gráficos | — |
-| `experimentos_f1_f3.py` | Executa HC, LRS e GRS (`R = 100` rodadas, máx. `1.000` iterações) nas Funções 1, 2 e 3, identificando o menor `ε` (HC) e o menor `σ` (LRS) | `resultados/f1_f3.json`, `resultados/f1_f3_log.txt`, `figuras/parte1_hiperparametros_f1_f3.png`, `figuras/parte1_convergencia_f1_f3.png` |
+| `algoritmos.py` | Módulo reutilizável com Hill Climbing (`hill_climbing`), Local Random Search (`local_random_search`), Global Random Search (`global_random_search`), restrição de caixa (`restringe_caixa`), parada antecipada, cálculo da moda (`moda_continua`) e geração de gráficos (`plotar_funcao`) | — |
+| `experimentos_f1_f3.py` | Executa HC, LRS e GRS (`R = 100` rodadas, máx. `1.000` iterações) nas Funções 1, 2 e 3, identificando o menor `ε` (HC) e o menor `σ` (LRS) | `resultados/f1_f3.json`, `resultados/f1_f3_log.txt`, `figuras/parte1_f1.png`, `figuras/parte1_f2.png`, `figuras/parte1_f3.png` |
 
 ## Parâmetros e protocolo adotados
 

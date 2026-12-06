@@ -17,8 +17,7 @@ if AQUI not in sys.path:
 
 from algoritmos import (
     executar_problema,
-    plotar_convergencia,
-    plotar_hiperparametros,
+    plotar_funcao,
 )
 
 FIG = os.path.join(AQUI, "figuras")
@@ -131,13 +130,11 @@ def main(seed=42, R=100, max_it=1000):
     with open(os.path.join(RES, "f1_f3.json"), "w", encoding="utf-8") as fp:
         json.dump(resultados, fp, indent=2, ensure_ascii=False)
 
-    lista_res = [resultados["F1"], resultados["F2"], resultados["F3"]]
-    plotar_hiperparametros(
-        lista_res, os.path.join(FIG, "parte1_hiperparametros_f1_f3.png")
-    )
-    plotar_convergencia(
-        lista_res, os.path.join(FIG, "parte1_convergencia_f1_f3.png")
-    )
+    for fid in ("F1", "F2", "F3"):
+        plotar_funcao(
+            resultados[fid],
+            os.path.join(FIG, f"parte1_{fid.lower()}.png"),
+        )
     return resultados
 
 
