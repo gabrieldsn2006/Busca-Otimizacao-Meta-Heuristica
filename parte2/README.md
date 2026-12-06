@@ -6,7 +6,7 @@ nenhuma biblioteca com os algoritmos prontos).
 | Script | Item do enunciado | Saídas |
 |---|---|---|
 | `rainhas_sa.py` | 2.1 — 8 rainhas com Têmpera Simulada (executa até achar as 92 soluções) | `resultados/rainhas_sa.json`, `resultados/rainhas_92_solucoes.txt`, `figuras/rainhas_*.png` |
-| `caixeiro_ga.py` | 2.2 — Caixeiro-viajante 3D (`CaixeiroGruposGA.csv`) com GA, torneio, recombinação de 2 pontos para permutação, mutação por troca e análise de elitismo | `resultados/caixeiro_ga.json`, `figuras/caixeiro_*.png` |
+| `caixeiro_ga.py` | 2.2 — Caixeiro-viajante 3D (`CaixeiroGruposGA.csv`) com GA, torneio, recombinação de 2 pontos para permutação, mutação por troca e análise de elitismo | `resultados/caixeiro_ga_nst3.json`, `resultados/caixeiro_ga_nst5.json`, `figuras/caixeiro_*.png` |
 | `comparacao_ga_sa.py` | 2.3 — GA não canônico (SBX η=1, mutação gaussiana) × Têmpera Simulada em f(x)=10n+Σ(x²−10cos(πx)), n=50 | `resultados/comparacao_ga_sa.json`, `figuras/comparacao_ga_sa.png` |
 
 Execução (a partir da raiz do repositório):
