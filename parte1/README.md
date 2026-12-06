@@ -5,8 +5,10 @@ nenhuma biblioteca com os algoritmos prontos).
 
 | Arquivo | Função / Conteúdo | Saídas |
 |---|---|---|
-| `algoritmos.py` | Módulo reutilizável com Hill Climbing (`hill_climbing`), Local Random Search (`local_random_search`), Global Random Search (`global_random_search`), restrição de caixa (`restringe_caixa`), parada antecipada, cálculo da moda (`moda_continua`) e geração de gráficos (`plotar_funcao`) | — |
-| `experimentos_f1_f3.py` | Executa HC, LRS e GRS (`R = 100` rodadas, máx. `1.000` iterações) nas Funções 1, 2 e 3, identificando o menor `ε` (HC) e o menor `σ` (LRS) | `resultados/f1_f3.json`, `resultados/f1_f3_log.txt`, `figuras/parte1_f1.png`, `figuras/parte1_f2.png`, `figuras/parte1_f3.png` |
+| `algoritmos.py` | Módulo reutilizável com Hill Climbing (`hill_climbing`), Local Random Search (`local_random_search`), Global Random Search (`global_random_search`), restrição de caixa (`restringe_caixa`), parada antecipada, cálculo da moda (`moda_continua`), execução padronizada (`rodar_e_salvar`) e plotagem (`plotar_funcao`) | — |
+| `funcao1.py` | Função 1 (Esfera 2D, min) — executa HC, LRS e GRS (`R = 100`, máx. `1.000` it.) e identifica o menor `ε` e o menor `σ` | `resultados/f1.json`, `resultados/f1_log.txt`, `figuras/parte1_f1.png` |
+| `funcao2.py` | Função 2 (Duas Gaussianas, max) — executa HC, LRS e GRS (`R = 100`, máx. `1.000` it.) e identifica o menor `ε` e o menor `σ` | `resultados/f2.json`, `resultados/f2_log.txt`, `figuras/parte1_f2.png` |
+| `funcao3.py` | Função 3 (Ackley 2D, min) — executa HC, LRS e GRS (`R = 100`, máx. `1.000` it.) e identifica o menor `ε` e o menor `σ` | `resultados/f3.json`, `resultados/f3_log.txt`, `figuras/parte1_f3.png` |
 
 ## Parâmetros e protocolo adotados
 
@@ -19,7 +21,9 @@ nenhuma biblioteca com os algoritmos prontos).
 A partir da raiz do repositório:
 
 ```powershell
-venv\Scripts\python parte1\experimentos_f1_f3.py
+venv\Scripts\python parte1\funcao1.py
+venv\Scripts\python parte1\funcao2.py
+venv\Scripts\python parte1\funcao3.py
 ```
 
 Todas as execuções usam sementes fixas (`seed=42`), garantindo reprodutibilidade dos resultados e figuras.

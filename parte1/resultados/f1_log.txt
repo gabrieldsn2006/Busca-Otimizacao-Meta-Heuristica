@@ -1,0 +1,18 @@
+Parte 1 - F1 (Esfera 2D, min, f*=0.00000, tol=0.05, seed=42, R=100, max_it=1000)
+  HC  eps_otimo = 0.3 (melhor_sucesso=0.4, >=90%=0.4)
+  HC    eps=0.1 | moda= 8533.23 (  1/100) | med=8874.6495 | melhor=8533.2329 | suc=  0.0% | it_med=1000.0 | early=  0.0%
+  HC    eps=0.2 | moda= 1755.21 (  1/100) | med=2216.9615 | melhor=1755.2080 | suc=  0.0% | it_med=1000.0 | early=  0.0%
+  HC    eps=0.3 | moda=    0.00 ( 50/100) | med=   0.0048 | melhor=   0.0000 | suc= 53.0% | it_med=1000.0 | early=  0.0%
+  HC    eps=0.4 | moda=    0.00 (100/100) | med=   0.0001 | melhor=   0.0000 | suc=100.0% | it_med= 838.0 | early=100.0%
+  HC    eps=0.5 | moda=    0.00 (100/100) | med=   0.0001 | melhor=   0.0000 | suc=100.0% | it_med= 690.0 | early=100.0%
+  HC    eps=1.0 | moda=    0.00 (100/100) | med=   0.0005 | melhor=   0.0000 | suc=100.0% | it_med= 380.5 | early=100.0%
+  LRS sigma_otimo = 0.2 (melhor_sucesso=0.4, >=90%=0.3)
+  LRS  sig=0.05 | moda=    0.00 (  7/100) | med=3347.6395 | melhor=   0.0000 | suc=  7.0% | it_med=1000.0 | early=  3.0%
+  LRS   sig=0.1 | moda=    0.00 ( 12/100) | med=1900.9081 | melhor=   0.0000 | suc= 12.0% | it_med=1000.0 | early=  7.0%
+  LRS   sig=0.2 | moda=    0.00 ( 55/100) | med=   0.0020 | melhor=   0.0000 | suc= 56.0% | it_med=1000.0 | early= 37.0%
+  LRS   sig=0.3 | moda=    0.00 ( 94/100) | med=   0.0010 | melhor=   0.0000 | suc= 96.0% | it_med= 830.0 | early= 80.0%
+  LRS   sig=0.4 | moda=    0.00 ( 87/100) | med=   0.0012 | melhor=   0.0000 | suc=100.0% | it_med= 650.0 | early= 97.0%
+  LRS   sig=0.5 | moda=    0.00 ( 79/100) | med=   0.0020 | melhor=   0.0000 | suc=100.0% | it_med= 610.0 | early= 98.0%
+  LRS   sig=0.7 | moda=    0.00 ( 66/100) | med=   0.0028 | melhor=   0.0000 | suc=100.0% | it_med= 485.5 | early=100.0%
+  LRS   sig=0.9 | moda=    0.00 ( 47/100) | med=   0.0062 | melhor=   0.0001 | suc= 98.0% | it_med= 421.5 | early=100.0%
+  GRS         - | moda=    9.70 (  2/100) | med=  23.8995 | melhor=   0.0682 | suc=  0.0% | it_med= 326.0 | early=100.0%

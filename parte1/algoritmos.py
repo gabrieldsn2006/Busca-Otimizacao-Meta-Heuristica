@@ -10,6 +10,8 @@ para geração de figuras, sem bibliotecas de otimização prontas):
 Todos os métodos verificam/aplicam restrição de caixa e suportam parada por
 número máximo de iterações ou parada antecipada por ausência de melhoria.
 """
+import json
+import os
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -376,40 +378,6 @@ def _desenha_convergencia(ax, res, fontsize_leg=6.5, fontsize_lbl=8,
     ax.legend(fontsize=fontsize_leg, loc="best")
 
 
-def plotar_hiperparametros(resultados_lista, arq_saida):
-    """Plota mediana de f(x) em função de epsilon (HC) e sigma (LRS)."""
-    n_probs = len(resultados_lista)
-    fig, axs = plt.subplots(1, n_probs, figsize=(3.2 * n_probs, 2.65))
-    if n_probs == 1:
-        axs = [axs]
-
-    for ax, res in zip(axs, resultados_lista):
-        _desenha_hiperparametros(ax, res)
-        ax.set_title(f"{res['id']} ({res['tipo']})", fontsize=9)
-
-    axs[0].set_ylabel("f(x) final (mediana)", fontsize=8)
-    fig.tight_layout()
-    fig.savefig(arq_saida, dpi=200)
-    plt.close(fig)
-
-
-def plotar_convergencia(resultados_lista, arq_saida):
-    """Plota mediana de f(x) ao longo das iterações para HC, LRS e GRS."""
-    n_probs = len(resultados_lista)
-    fig, axs = plt.subplots(1, n_probs, figsize=(3.2 * n_probs, 2.65))
-    if n_probs == 1:
-        axs = [axs]
-
-    for ax, res in zip(axs, resultados_lista):
-        _desenha_convergencia(ax, res)
-        ax.set_title(f"{res['id']} ({res['tipo']})", fontsize=9)
-
-    axs[0].set_ylabel("melhor f(x) (mediana)", fontsize=8)
-    fig.tight_layout()
-    fig.savefig(arq_saida, dpi=200)
-    plt.close(fig)
-
-
 def plotar_funcao(res, arq_saida):
     """Plota figura 1x2 (sensibilidade + convergência) para uma função, em 1 coluna IEEE."""
     fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.85))
@@ -428,3 +396,52 @@ def plotar_funcao(res, arq_saida):
     fig.tight_layout()
     fig.savefig(arq_saida, dpi=200)
     plt.close(fig)
+
+
+def _formatar_linha_log(nome_alg, h_str, r):
+    """Formata uma linha de resumo estatístico para log em texto."""
+    return (
+        f"  {nome_alg:<4} {h_str:>8} | moda={r['moda']:8.2f} ({r['freq_moda']:3d}/{r['R']}) "
+        f"| med={r['mediana']:9.4f} | melhor={r['melhor']:9.4f} "
+        f"| suc={100 * r['taxa_sucesso']:5.1f}% | it_med={r['it_mediana']:6.1f} "
+        f"| early={100 * r['taxa_parada_antecipada']:5.1f}%"
+    )
+
+
+def rodar_e_salvar(prob, pasta_parte1, seed=42, R=100, max_it=1000):
+    """Executa o protocolo completo de uma função e salva JSON, log e figura PNG."""
+    pasta_res = os.path.join(pasta_parte1, "resultados")
+    pasta_fig = os.path.join(pasta_parte1, "figuras")
+    os.makedirs(pasta_res, exist_ok=True)
+    os.makedirs(pasta_fig, exist_ok=True)
+
+    res = executar_problema(prob, seed=seed, R=R, max_it=max_it)
+    slug = res["id"].lower()
+
+    linhas = [
+        f"Parte 1 - {res['id']} ({res['nome']}, {res['tipo']}, "
+        f"f*={res['f_otimo']:.5f}, tol={res['tol']}, seed={seed}, R={R}, max_it={max_it})",
+        f"  HC  eps_otimo = {res['eps_otimo']} "
+        f"(melhor_sucesso={res['eps_melhor_sucesso']}, >=90%={res['eps_alta_consistencia']})",
+    ]
+    for eps in res["eps_grade"]:
+        linhas.append(_formatar_linha_log("HC", f"eps={eps}", res["HC"][str(eps)]))
+
+    linhas.append(
+        f"  LRS sigma_otimo = {res['sigma_otimo']} "
+        f"(melhor_sucesso={res['sigma_melhor_sucesso']}, >=90%={res['sigma_alta_consistencia']})"
+    )
+    for sig in res["sigma_grade"]:
+        linhas.append(_formatar_linha_log("LRS", f"sig={sig}", res["LRS"][str(sig)]))
+
+    linhas.append(_formatar_linha_log("GRS", "-", res["GRS"]))
+    texto_log = "\n".join(linhas) + "\n"
+    print(texto_log, end="")
+
+    with open(os.path.join(pasta_res, f"{slug}_log.txt"), "w", encoding="utf-8") as fp:
+        fp.write(texto_log)
+    with open(os.path.join(pasta_res, f"{slug}.json"), "w", encoding="utf-8") as fp:
+        json.dump(res, fp, indent=2, ensure_ascii=False)
+
+    plotar_funcao(res, os.path.join(pasta_fig, f"parte1_{slug}.png"))
+    return res
