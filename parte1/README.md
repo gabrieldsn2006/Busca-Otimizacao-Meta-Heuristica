@@ -9,6 +9,9 @@ nenhuma biblioteca com os algoritmos prontos).
 | `funcao1.py` | Função 1 (Esfera 2D, min) — executa HC, LRS e GRS (`R = 100`, máx. `1.000` it.) e identifica o menor `ε` e o menor `σ` | `resultados/f1.json`, `resultados/f1_log.txt`, `figuras/parte1_f1.png` |
 | `funcao2.py` | Função 2 (Duas Gaussianas, max) — executa HC, LRS e GRS (`R = 100`, máx. `1.000` it.) e identifica o menor `ε` e o menor `σ` | `resultados/f2.json`, `resultados/f2_log.txt`, `figuras/parte1_f2.png` |
 | `funcao3.py` | Função 3 (Ackley 2D, min) — executa HC, LRS e GRS (`R = 100`, máx. `1.000` it.) e identifica o menor `ε` e o menor `σ` | `resultados/f3.json`, `resultados/f3_log.txt`, `figuras/parte1_f3.png` |
+| `funcao4.py` | Função 4 (Rastrigin 2D, min) — executa HC, LRS e GRS (`R = 100`, máx. `1.000` it.) e identifica o menor `ε` e o menor `σ` | `resultados/f4.json`, `resultados/f4_log.txt`, `figuras/parte1_f4.png` |
+| `funcao5.py` | Função 5 (Cosseno-Gaussiana, max) — executa HC, LRS e GRS (`R = 100`, máx. `1.000` it.) e identifica o menor `ε` e o menor `σ` | `resultados/f5.json`, `resultados/f5_log.txt`, `figuras/parte1_f5.png` |
+| `funcao6.py` | Função 6 (Seno Ponderado, max) — executa HC, LRS e GRS (`R = 100`, máx. `1.000` it.) e identifica o menor `ε` e o menor `σ` | `resultados/f6.json`, `resultados/f6_log.txt`, `figuras/parte1_f6.png` |
 
 ## Parâmetros e protocolo adotados
 
@@ -24,6 +27,9 @@ A partir da raiz do repositório:
 venv\Scripts\python parte1\funcao1.py
 venv\Scripts\python parte1\funcao2.py
 venv\Scripts\python parte1\funcao3.py
+venv\Scripts\python parte1\funcao4.py
+venv\Scripts\python parte1\funcao5.py
+venv\Scripts\python parte1\funcao6.py
 ```
 
 Todas as execuções usam sementes fixas (`seed=42`), garantindo reprodutibilidade dos resultados e figuras.

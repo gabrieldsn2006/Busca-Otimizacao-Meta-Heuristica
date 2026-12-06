@@ -16,6 +16,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import NullFormatter
 
 
 def restringe_caixa(x, lb, ub):
@@ -341,6 +342,23 @@ def _configurar_eixo_y(ax, valores, f_otimo):
         ax.set_yticks(ticks)
 
 
+def _configurar_eixo_x_hiperparametros(ax, valores):
+    """Usa escala log no eixo x quando a grade de epsilon é muito mais larga que a de sigma.
+
+    Só é acionada para grades com valores acima de 5 (ex.: F5), em que os pontos
+    do LRS (0 < sigma < 1) ficariam sobrepostos numa escala linear.
+    """
+    v_min, v_max = float(min(valores)), float(max(valores))
+    if v_max <= 5.0:
+        return
+    ax.set_xscale("log")
+    ticks = [t for t in (0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100)
+             if v_min <= t <= v_max]
+    ax.set_xticks(ticks)
+    ax.set_xticklabels([f"{t:g}" for t in ticks])
+    ax.xaxis.set_minor_formatter(NullFormatter())
+
+
 def _desenha_hiperparametros(ax, res, fontsize_leg=6.8, fontsize_lbl=8,
                              fontsize_tit=9, fontsize_tick=8):
     """Desenha sensibilidade de f(x) mediano a epsilon (HC) e sigma (LRS)."""
@@ -354,6 +372,7 @@ def _desenha_hiperparametros(ax, res, fontsize_leg=6.8, fontsize_lbl=8,
     ax.axhline(res["f_otimo"], color="r", ls="--", lw=1.1, zorder=5, label="ótimo")
 
     _configurar_eixo_y(ax, med_hc + med_lrs, res["f_otimo"])
+    _configurar_eixo_x_hiperparametros(ax, eps_g + sig_g)
     ax.set_xlabel(r"$\varepsilon$ (HC) ou $\sigma$ (LRS)", fontsize=fontsize_lbl)
     ax.tick_params(labelsize=fontsize_tick)
     ax.grid(alpha=0.25, lw=0.5)

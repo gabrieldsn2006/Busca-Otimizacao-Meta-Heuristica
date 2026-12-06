@@ -22,7 +22,7 @@ Todas as implementações foram desenvolvidas **do zero em Python**, utilizando 
 
 - `parte1/` — Otimização contínua em $\mathbb{R}^2$ (*Hill Climbing*, *Local Random Search* e *Global Random Search*):
   - `parte1/algoritmos.py`: núcleo compartilhado dos três algoritmos, restrição de caixa, parada antecipada, cálculo de moda, execução (`rodar_e_salvar`) e plotagem (`plotar_funcao`).
-  - `parte1/funcao1.py`, `parte1/funcao2.py`, `parte1/funcao3.py`: definição e execução individual dos experimentos das **Funções 1, 2 e 3** (resultados em `parte1/resultados/` e gráficos em `parte1/figuras/`).
+  - `parte1/funcao1.py` a `parte1/funcao6.py`: definição e execução individual dos experimentos das **Funções 1 a 6** (resultados em `parte1/resultados/` e gráficos em `parte1/figuras/`).
   - `parte1/README.md`: detalhes e instruções da Parte 1.
 - `parte2/` — Otimização combinatória e comparação de métodos:
   - `parte2/rainhas_sa.py`: problema das **8 rainhas** com Têmpera Simulada até encontrar as 92 soluções distintas.
@@ -46,10 +46,13 @@ venv\Scripts\python -m pip install numpy matplotlib
 Executar os experimentos disponíveis:
 
 ```powershell
-# Parte 1 (Funções 1 a 3)
+# Parte 1 (Funções 1 a 6)
 venv\Scripts\python parte1\funcao1.py
 venv\Scripts\python parte1\funcao2.py
 venv\Scripts\python parte1\funcao3.py
+venv\Scripts\python parte1\funcao4.py
+venv\Scripts\python parte1\funcao5.py
+venv\Scripts\python parte1\funcao6.py
 
 # Parte 2
 venv\Scripts\python parte2\rainhas_sa.py

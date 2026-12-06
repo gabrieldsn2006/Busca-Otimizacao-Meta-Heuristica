@@ -1,0 +1,20 @@
+Parte 1 - F4 (Rastrigin 2D, min, f*=0.00000, tol=0.5, seed=42, R=100, max_it=1000)
+  HC  eps_otimo = 1.0 (melhor_sucesso=1.2, >=90%=None)
+  HC    eps=0.1 | moda=   49.75 (100/100) | med=  49.7482 | melhor=  49.7475 | suc=  0.0% | it_med=  93.5 | early=100.0%
+  HC    eps=0.5 | moda=   49.75 ( 19/100) | med=  49.7779 | melhor=  49.7487 | suc=  0.0% | it_med=  79.5 | early=100.0%
+  HC    eps=0.7 | moda=   49.78 (  9/100) | med=  49.7815 | melhor=  24.8759 | suc=  0.0% | it_med=  88.0 | early=100.0%
+  HC    eps=0.8 | moda=   17.99 (  5/100) | med=  17.9529 | melhor=   2.0338 | suc=  0.0% | it_med= 112.5 | early=100.0%
+  HC    eps=0.9 | moda=    0.02 (  5/100) | med=   1.2529 | melhor=   0.0073 | suc= 19.0% | it_med= 137.5 | early=100.0%
+  HC    eps=1.0 | moda=    0.01 (  6/100) | med=   0.1416 | melhor=   0.0025 | suc= 83.0% | it_med= 108.0 | early=100.0%
+  HC    eps=1.2 | moda=    0.02 (  6/100) | med=   0.1596 | melhor=   0.0024 | suc= 89.0% | it_med=  94.5 | early=100.0%
+  HC    eps=1.5 | moda=    0.01 (  6/100) | med=   0.2688 | melhor=   0.0073 | suc= 76.0% | it_med= 100.0 | early=100.0%
+  HC    eps=2.0 | moda=    0.25 (  7/100) | med=   0.3868 | melhor=   0.0053 | suc= 54.0% | it_med=  95.0 | early=100.0%
+  LRS sigma_otimo = 0.9 (melhor_sucesso=0.7, >=90%=None)
+  LRS  sig=0.05 | moda=    1.00 (  7/100) | med=  15.9253 | melhor=   0.0128 | suc=  1.0% | it_med= 175.5 | early=100.0%
+  LRS   sig=0.1 | moda=   16.92 (  5/100) | med=  16.9260 | melhor=   0.9956 | suc=  0.0% | it_med= 172.0 | early=100.0%
+  LRS   sig=0.2 | moda=    1.02 (  3/100) | med=  16.1924 | melhor=   0.0954 | suc=  1.0% | it_med= 169.5 | early=100.0%
+  LRS   sig=0.3 | moda=    2.04 (  2/100) | med=  13.1927 | melhor=   0.1283 | suc=  1.0% | it_med= 176.0 | early=100.0%
+  LRS   sig=0.5 | moda=    0.48 (  3/100) | med=   2.6826 | melhor=   0.0083 | suc= 11.0% | it_med= 235.0 | early=100.0%
+  LRS   sig=0.7 | moda=    0.78 (  3/100) | med=   1.7280 | melhor=   0.0129 | suc= 15.0% | it_med= 206.5 | early=100.0%
+  LRS   sig=0.9 | moda=    0.30 (  2/100) | med=   1.5081 | melhor=   0.2730 | suc=  8.0% | it_med= 207.5 | early=100.0%
+  GRS         - | moda=    1.62 (  2/100) | med=   2.7623 | melhor=   0.0419 | suc=  2.0% | it_med= 353.5 | early= 99.0%

@@ -1,0 +1,20 @@
+Parte 1 - F6 (Seno Ponderado, max, f*=6.25241, tol=0.25, seed=42, R=100, max_it=1000)
+  HC  eps_otimo = 1.5 (melhor_sucesso=1.5, >=90%=None)
+  HC    eps=0.1 | moda=    1.00 (100/100) | med=   1.0000 | melhor=   1.0000 | suc=  0.0% | it_med=  50.0 | early=100.0%
+  HC    eps=0.3 | moda=    2.26 ( 68/100) | med=   2.2573 | melhor=   2.2599 | suc=  0.0% | it_med=  92.5 | early=100.0%
+  HC    eps=0.5 | moda=    2.26 ( 40/100) | med=   2.2540 | melhor=   4.2505 | suc=  0.0% | it_med=  86.0 | early=100.0%
+  HC    eps=0.8 | moda=    2.25 ( 15/100) | med=   2.2549 | melhor=   6.2319 | suc= 21.0% | it_med=  91.0 | early=100.0%
+  HC    eps=1.0 | moda=    2.24 (  8/100) | med=   4.1824 | melhor=   6.2468 | suc= 24.0% | it_med=  91.0 | early=100.0%
+  HC    eps=1.5 | moda=    6.22 (  6/100) | med=   5.9971 | melhor=   6.2510 | suc= 48.0% | it_med= 107.5 | early=100.0%
+  HC    eps=2.0 | moda=    5.69 (  4/100) | med=   5.9190 | melhor=   6.2411 | suc= 38.0% | it_med=  94.5 | early=100.0%
+  HC    eps=2.5 | moda=    5.64 (  3/100) | med=   5.7014 | melhor=   6.2457 | suc= 21.0% | it_med=  95.0 | early=100.0%
+  HC    eps=3.0 | moda=    5.54 (  5/100) | med=   5.5854 | melhor=   6.2414 | suc= 17.0% | it_med=  94.0 | early=100.0%
+  LRS sigma_otimo = 0.9 (melhor_sucesso=0.5, >=90%=None)
+  LRS  sig=0.05 | moda=    3.75 ( 14/100) | med=   3.2591 | melhor=   6.2459 | suc=  2.0% | it_med= 171.5 | early=100.0%
+  LRS   sig=0.1 | moda=    1.77 ( 10/100) | med=   3.2581 | melhor=   6.2489 | suc=  2.0% | it_med= 196.0 | early=100.0%
+  LRS   sig=0.2 | moda=    4.25 (  7/100) | med=   3.9307 | melhor=   6.0969 | suc=  1.0% | it_med= 214.0 | early=100.0%
+  LRS   sig=0.3 | moda=    4.20 (  4/100) | med=   4.2269 | melhor=   6.2342 | suc=  9.0% | it_med= 229.5 | early=100.0%
+  LRS   sig=0.5 | moda=    4.12 (  3/100) | med=   4.8579 | melhor=   6.2521 | suc= 10.0% | it_med= 218.5 | early=100.0%
+  LRS   sig=0.7 | moda=    3.62 (  3/100) | med=   4.9174 | melhor=   6.1926 | suc=  7.0% | it_med= 185.0 | early=100.0%
+  LRS   sig=0.9 | moda=    3.62 (  2/100) | med=   5.0563 | melhor=   6.2412 | suc=  9.0% | it_med= 189.0 | early=100.0%
+  GRS         - | moda=    5.12 (  3/100) | med=   5.2444 | melhor=   6.1242 | suc=  1.0% | it_med= 342.5 | early=100.0%
