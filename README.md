@@ -9,6 +9,8 @@ Professor: Prof. Msc. Paulo Cirillo Souza Barbosa
 - Lorenzo Barros Calheiros Pinheiro
 - Victor Lins Gurgel do Amaral
 
+**Repositório GitHub:** https://github.com/gabrieldsn2006/Busca-Otimizacao-Meta-Heuristica
+
 ---
 
 ## Sobre o projeto
@@ -18,7 +20,7 @@ Todas as implementações foram desenvolvidas **do zero em Python**, utilizando 
 
 ---
 
-## Estrutura atual do repositório
+## Estrutura do repositório
 
 - `parte1/` — Otimização contínua em $\mathbb{R}^2$ (*Hill Climbing*, *Local Random Search* e *Global Random Search*):
   - `parte1/algoritmos.py`: núcleo compartilhado dos três algoritmos, restrição de caixa, parada antecipada, cálculo de moda, execução (`rodar_e_salvar`) e plotagem (`plotar_funcao`).
@@ -29,6 +31,7 @@ Todas as implementações foram desenvolvidas **do zero em Python**, utilizando 
   - `parte2/caixeiro_ga.py`: **caixeiro-viajante 3D** (`CaixeiroGruposGA.csv`) com Algoritmo Genético, torneio, recombinação de dois pontos para permutação, mutação por troca e estudo de elitismo.
   - `parte2/comparacao_ga_sa.py`: comparação entre **GA não canônico** (SBX $\eta=1$ e mutação gaussiana) e **Têmpera Simulada** em função multimodal de 50 variáveis.
   - `parte2/README.md`: detalhes e saídas da Parte 2.
+- `Overleaf/` — Código-fonte LaTeX (`main.tex`), figuras (`figuras/`) e relatório final compilado (`IA_AV3.pdf`).
 - `CaixeiroGruposGA.csv`: conjunto de pontos tridimensionais (origem + 4 regiões) utilizado na Parte 2.2.
 - `Trabalho_BuscaOtimização_Meta_Heurística__IA___2026_1 (1).pdf`: enunciado oficial do trabalho.
 
