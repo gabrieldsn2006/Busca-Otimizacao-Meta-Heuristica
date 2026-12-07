@@ -45,11 +45,11 @@ barroslorenzopro@gmail.com
 \maketitle
 
 \begin{abstract}
-Este trabalho aplica meta-heurísticas de busca e otimização a problemas contínuos e discretos. Na segunda parte, a Têmpera Simulada é projetada para o problema das 8 rainhas e executada até que as 92 soluções distintas sejam encontradas, o que exigiu 680 execuções (97{,}5\% delas terminaram no ótimo) e cerca de 645.402 avaliações da função aptidão, uma fração pequena das $8^8$ configurações possíveis. Em seguida, um Algoritmo Genético com seleção por torneio, recombinação de dois pontos para permutações e mutação por troca resolve um caixeiro-viajante tridimensional com 160 pontos; com torneio de 3 indivíduos, o elitismo mostrou-se indispensável, já que sem ele a população não atinge a solução aceitável em nenhuma das 30 execuções; com torneio de 5, uma elite pequena ainda acelera e estabiliza a convergência. Por fim, um GA não canônico (SBX com $\eta=1$ e mutação gaussiana) é comparado à Têmpera Simulada na minimização de uma função do tipo Rastrigin com 50 variáveis, e o GA obtém valores finais menores com o mesmo número de avaliações, ao custo de mais memória.
+Este trabalho aplica meta-heurísticas de busca e otimização a problemas contínuos e discretos. Na primeira parte, \textit{Hill Climbing} (HC), Busca Local Aleatória (LRS) e Busca Aleatória Global (GRS) são aplicados a seis funções de duas variáveis, com 100 rodadas por configuração. O HC atinge o ótimo de forma consistente nas Funções 1 a 4 quando a abertura $\varepsilon$ tem a ordem da distância entre bacias de atração ($0{,}3$ a $1{,}1$), mas na Função 5, cujo ponto inicial fica junto a um máximo local de borda, só escapa com $\varepsilon\geq10{,}5$; o LRS com $\sigma<1$ converge nas três primeiras funções, mas não nas três últimas, e o GRS explora rápido, porém quase não refina a solução. Na segunda parte, a Têmpera Simulada é projetada para o problema das 8 rainhas e executada até que as 92 soluções distintas sejam encontradas, o que exigiu 680 execuções (97{,}5\% delas terminaram no ótimo) e cerca de 645.402 avaliações da função aptidão, uma fração pequena das $8^8$ configurações possíveis. Em seguida, um Algoritmo Genético com seleção por torneio, recombinação de dois pontos para permutações e mutação por troca resolve um caixeiro-viajante tridimensional com 160 pontos; com torneio de 3 indivíduos, o elitismo mostrou-se indispensável, já que sem ele a população não atinge a solução aceitável em nenhuma das 30 execuções; com torneio de 5, uma elite pequena ainda acelera e estabiliza a convergência. Por fim, um GA não canônico (SBX com $\eta=1$ e mutação gaussiana) é comparado à Têmpera Simulada na minimização de uma função do tipo Rastrigin com 50 variáveis, e o GA obtém valores finais menores com o mesmo número de avaliações, ao custo de mais memória.
 \end{abstract}
 
 \begin{IEEEkeywords}
-têmpera simulada, algoritmo genético, problema das 8 rainhas, caixeiro-viajante, otimização meta-heurística
+\textit{hill climbing}, busca aleatória local, busca aleatória global, têmpera simulada, algoritmo genético, problema das 8 rainhas, caixeiro-viajante, otimização meta-heurística
 \end{IEEEkeywords}
 
 \section{Introdução}
@@ -72,7 +72,7 @@ Todas as implementações foram feitas do zero em Python, usando NumPy apenas pa
 \item \textit{Global Random Search (GRS)} \cite{b9}: gera cada candidato $\mathbf{y}\sim\mathcal{U}(\mathbf{x}_l,\mathbf{x}_u)$ de forma independente em todo o domínio, substituindo $\mathbf{x}_{best}$ sempre que $f(\mathbf{y})$ melhora o resultado corrente. Como o GRS uniforme puro não utiliza passo local $\sigma$, não há calibração desse hiperparâmetro.
 \end{itemize}
 
-\textit{Critérios de parada e protocolo.} Cada algoritmo executa até $N_{max}=1.000$ iterações, com parada antecipada quando $\mathbf{x}_{best}$ não melhora por $t$ iterações consecutivas ($t=50$ no HC, $t=100$ no LRS e $t=200$ no GRS). Para cada configuração realizam-se $R=100$ rodadas independentes com sementes fixas. Como $f(\mathbf{x})$ é contínua, a moda foi calculada após arredondamento a duas casas decimais (complementada pela classe modal de um histograma em 10 faixas quando há dispersão). Para identificar objetivamente o menor $\varepsilon$ e o menor $\sigma$ que convergem ao ótimo, adotou-se o critério de atingir ao menos $50\%$ das rodadas dentro de uma tolerância $\tau$ em torno de $f(\mathbf{x}^*)$ ($\tau=0{,}05$ em F1 e F2; $\tau=0{,}50$ em F3).
+\textit{Critérios de parada e protocolo.} Cada algoritmo executa até $N_{max}=1.000$ iterações, com parada antecipada quando $\mathbf{x}_{best}$ não melhora por $t$ iterações consecutivas ($t=50$ no HC, $t=100$ no LRS e $t=200$ no GRS). Para cada configuração realizam-se $R=100$ rodadas independentes com sementes fixas. Como $f(\mathbf{x})$ é contínua, a moda foi calculada após arredondamento a duas casas decimais (complementada pela classe modal de um histograma em 10 faixas quando há dispersão). Para identificar objetivamente o menor $\varepsilon$ e o menor $\sigma$ que convergem ao ótimo, adotou-se o critério de atingir ao menos $50\%$ das rodadas dentro de uma tolerância $\tau$ em torno de $f(\mathbf{x}^*)$ ($\tau=0{,}05$ em F1, F2 e F5; $\tau=0{,}50$ em F3 e F4; $\tau=0{,}25$ em F6). Quando nenhum valor da grade atinge esse critério, adota-se o de melhor mediana.
 
 \textit{Funções avaliadas (F1 a F3).} As três primeiras funções de teste são:
 \begin{align}
@@ -85,9 +85,17 @@ f_3(\mathbf{x}) &= -20e^{-0{,}2\sqrt{0{,}5(x_1^2+x_2^2)}} \nonumber\\
 \end{align}
 cujos ótimos são $f_1(0,0)=0$, $f_2(1{,}697,1{,}697)\approx2{,}0031$ (pico principal, havendo um máximo local em $(0,0)$ com $f_2\approx1{,}0062$) e $f_3(0,0)=0$ (função de Ackley \cite{b8}). Na expressão de $f_2$, considerou-se o sinal negativo englobando ambos os termos quadráticos do segundo expoente, em conformidade com o gráfico exibido no enunciado.
 
-\color{red}
-\textbf{[Equações e domínios das Funções 4, 5 e 6 a serem preenchidos.]}
-\color{black}
+\textit{Funções avaliadas (F4 a F6).} As três últimas funções são:
+\begin{align}
+f_4(\mathbf{x}) &= \sum_{j=1}^{2}\left[x_j^2-10\cos(2\pi x_j)+10\right], \nonumber\\
+&\qquad x_1,x_2\in[-5{,}12;\,5{,}12]\;\text{(min)},\\
+f_5(\mathbf{x}) &= \frac{x_1\cos x_1}{20} + 2e^{-x_1^2-(x_2-1)^2} \nonumber\\
+&\qquad + 0{,}01\,x_1x_2,\quad x_1,x_2\in[-10,10]\;\text{(max)},\\
+f_6(\mathbf{x}) &= x_1\sin(4\pi x_1) - x_2\sin(4\pi x_2+\pi) + 1, \nonumber\\
+&\qquad x_1,x_2\in[-1,3]\;\text{(max)}.
+\end{align}
+A função $f_4$ é a de Rastrigin \cite{b10}, com ótimo $f_4(0,0)=0$ e mínimos locais próximos de cada ponto de coordenadas inteiras (por exemplo, $f_4(1,0)\approx0{,}995$). Em $f_5$, o máximo global é $f_5(0{,}015;\,1{,}000)\approx2{,}0004$, um pico gaussiano estreito; o termo $0{,}01\,x_1x_2$ cria máximos locais nas bordas $x_2=\pm10$, entre eles $(-9{,}73;\,-10)$ com $f_5\approx1{,}437$, vizinho ao ponto inicial do HC. Em $f_6$, as oscilações têm período $0{,}5$ em cada coordenada e amplitude crescente com $|x_j|$; o máximo global é $f_6(2{,}627;\,2{,}627)\approx6{,}2524$, e o segundo melhor pico vale $\approx5{,}752$. Em F4--F6, a tolerância $\tau$ foi escolhida menor que a diferença entre o ótimo global e o melhor ótimo local, de modo que só conte como sucesso a rodada que atinge a bacia global.
+
 \subsection{Parte 2.1 -- Problema das 8 rainhas por Têmpera Simulada}
 \label{sec:met_rainhas}
 \textit{Representação.} Seguindo o enunciado, coloca-se uma rainha por coluna; o candidato é $\mathbf{x}=[x_1,\dots,x_8]$, em que $x_j\in\{1,\dots,8\}$ é a linha da rainha na coluna $j$. Isso reduz o espaço de estados de $\binom{64}{8}\approx4{,}4\times10^9$ para $8^8=16.777.216$ arranjos.
@@ -152,7 +160,7 @@ com $\beta_j=(2r_j)^{1/(\eta+1)}$ se $r_j\leq0{,}5$ e $\beta_j=[2(1-r_j)]^{-1/(\
 
 \subsection{Parte 1 -- Funções contínuas}
 \label{sec:res_parte1}
-A Tabela~\ref{tab:parte1_modas} reúne a moda das soluções obtidas em $R=100$ rodadas (além de mediana, taxa de sucesso e mediana de iterações) para os três algoritmos com o menor hiperparâmetro que atingiu convergência ao ótimo. As Figs.~\ref{fig:p1_f1}--\ref{fig:p1_f3} detalham, para cada função, a sensibilidade da mediana a $\varepsilon$ (HC) e $\sigma$ (LRS) à esquerda e a convergência mediana ao longo das $1.000$ iterações à direita.
+A Tabela~\ref{tab:parte1_modas} reúne a moda das soluções obtidas em $R=100$ rodadas (além de mediana, taxa de sucesso e mediana de iterações) para os três algoritmos com o menor hiperparâmetro que atingiu convergência ao ótimo (ou, quando nenhum atingiu, com o de melhor mediana). As Figs.~\ref{fig:p1_f1}--\ref{fig:p1_f6} detalham, para cada função, a sensibilidade da mediana a $\varepsilon$ (HC) e $\sigma$ (LRS) à esquerda e a convergência mediana ao longo das $1.000$ iterações à direita.
 
 \begin{table}[htbp]
 \caption{Parte 1: moda e desempenho em $R=100$ rodadas (máx. $1.000$ it.)}
@@ -175,9 +183,21 @@ F3 (min) & HC & $\varepsilon=0{,}9$ & 0{,}08 (11) & 0{,}0792 & 100\% & 128\\
 F3 (min) & LRS & $\sigma=0{,}4$ & 0{,}05 (7) & 0{,}1977 & 82\% & 329{,}5\\
 F3 (min) & GRS & -- & 2{,}90 (4) & 2{,}7472 & 4\% & 328\\
 \hline
-\multicolumn{7}{c}{\color{red}\textbf{[Linhas de F4, F5 e F6 a preencher.]}\color{black}}\\
+F4 (min) & HC & $\varepsilon=1{,}0$ & 0{,}01 (6) & 0{,}1416 & 83\% & 108\\
+F4 (min) & LRS & $\sigma=0{,}9^{\dagger}$ & 0{,}30 (2) & 1{,}5081 & 8\% & 207{,}5\\
+F4 (min) & GRS & -- & 1{,}62 (2) & 2{,}7623 & 2\% & 353{,}5\\
+\hline
+F5 (max) & HC & $\varepsilon=11{,}5^{\dagger}$ & 1{,}88 (7) & 1{,}8787 & 25\% & 86{,}5\\
+F5 (max) & LRS & $\sigma=0{,}2^{\dagger}$ & 0{,}98 (44) & 0{,}9765 & 13\% & 329{,}5\\
+F5 (max) & GRS & -- & 1{,}28 (4) & 1{,}6076 & 9\% & 341\\
+\hline
+F6 (max) & HC & $\varepsilon=1{,}5^{\dagger}$ & 6{,}22 (6) & 5{,}9971 & 48\% & 107{,}5\\
+F6 (max) & LRS & $\sigma=0{,}9^{\dagger}$ & 3{,}62 (2) & 5{,}0563 & 9\% & 189\\
+F6 (max) & GRS & -- & 5{,}12 (3) & 5{,}2444 & 1\% & 342{,}5\\
 \hline
 \end{tabular}
+\par\vspace{2pt}
+{\scriptsize $^{\dagger}$Nenhum valor da grade atingiu $50\%$ de sucesso; adotou-se o de melhor mediana.}
 \end{table}
 
 \textit{Função 1 (Esfera 2D).} Como o domínio $[-100,100]^2$ é amplo e a função é unimodal, o passo de referência $\varepsilon=0{,}1$ no HC é pequeno demais para percorrer a distância desde $(-100,-100)$ em $1.000$ iterações (mediana $8.874{,}6$). A Fig.~\ref{fig:p1_f1} (esq.) evidencia uma transição abrupta: o menor valor que alcança o ótimo é $\varepsilon=0{,}3$ ($53{,}0\%$ de sucesso, moda $0{,}00$ em $50/100$ rodadas), enquanto $\varepsilon=0{,}4$ atinge $100{,}0\%$ de sucesso e encerra por parada antecipada em mediana de $838$ iterações. No LRS, o menor desvio-padrão convergente é $\sigma=0{,}2$ ($56{,}0\%$ de sucesso, moda $0{,}00$ em $55/100$), subindo para $96{,}0\%$ em $\sigma=0{,}3$ e $100{,}0\%$ a partir de $\sigma=0{,}4$ ($650$ iterações). Em ambos os métodos locais, valores muito altos do passo ($\varepsilon=1{,}0$ ou $\sigma=0{,}9$) aceleram a descida inicial, mas degradam levemente a precisão final. O GRS explora o domínio inteiro rapidamente nas primeiras iterações (Fig.~\ref{fig:p1_f1}, dir.), porém estagna cedo (parada antecipada em $326$ iterações, mediana $23{,}90$, classe modal $0{,}07$--$32{,}74$ com $62/100$) por não realizar refinamento local.
@@ -204,9 +224,30 @@ F3 (min) & GRS & -- & 2{,}90 (4) & 2{,}7472 & 4\% & 328\\
 \label{fig:p1_f3}
 \end{figure}
 
-\color{red}
-\textbf{[Resultados, discussão e figuras individuais das Funções 4, 5 e 6 a serem preenchidos.]}
-\color{black}
+\textit{Função 4 (Rastrigin 2D).} Assim como em F3, os mínimos locais formam uma malha de período unitário, mas com barreiras mais altas. Partindo de $(-5{,}12;\,-5{,}12)$, o HC com $\varepsilon\leq0{,}7$ fica preso no mínimo local próximo de $(-5,-5)$ (moda $49{,}75$ em $100/100$ rodadas com $\varepsilon=0{,}1$). A Fig.~\ref{fig:p1_f4} (esq.) mostra a transição entre $\varepsilon=0{,}8$ (mediana $17{,}95$) e $\varepsilon=0{,}9$ ($19{,}0\%$ de sucesso); o menor valor que atinge o critério é $\varepsilon=1{,}0$ ($83{,}0\%$ de sucesso, mediana $0{,}1416$, moda $0{,}01$ em $6/100$, $108$ iterações), ou seja, a vizinhança precisa ter a ordem da distância entre mínimos vizinhos. O melhor resultado ocorre em $\varepsilon=1{,}2$ ($89{,}0\%$); acima disso o sucesso cai ($54{,}0\%$ em $\varepsilon=2{,}0$), pois uma vizinhança muito larga raramente gera um vizinho melhor perto do ótimo e a parada antecipada encerra a busca antes do refinamento. Nenhum $\sigma<1$ levou o LRS a $50\%$ de sucesso: com $\sigma\leq0{,}3$, a busca fica no mínimo local mais próximo do ponto inicial (medianas entre $13$ e $17$), e o maior sucesso foi $15{,}0\%$ com $\sigma=0{,}7$; a melhor mediana ($1{,}5081$) ocorreu com $\sigma=0{,}9$. O GRS chega rapidamente às bacias centrais (Fig.~\ref{fig:p1_f4}, dir.), mas sem refinamento local termina com mediana $2{,}7623$ e apenas $2{,}0\%$ de sucesso.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{figuras/parte1_f4.png}}
+\caption{F4 (Rastrigin 2D): sensibilidade aos hiperparâmetros (esq.) e convergência mediana em $R=100$ rodadas (dir.).}
+\label{fig:p1_f4}
+\end{figure}
+
+\textit{Função 5 (Cosseno-Gaussiana).} É o caso mais desfavorável ao HC: o ponto inicial $(-10,-10)$ fica junto ao máximo local de borda em $(-9{,}73;\,-10)$, e o HC sobe até ele ($f_5\approx1{,}437$) em todas as rodadas com $\varepsilon\leq10$ (moda $1{,}44$ em $100/100$). A região em que $f_5>1{,}437$ é um disco de raio $\approx0{,}57$ em torno do pico em $(0{,}015;\,1{,}000)$, alcançável a partir do canto apenas com um salto de mais de $10$ unidades em $x_2$. Por isso, o primeiro sucesso aparece em $\varepsilon=10{,}5$ ($3{,}0\%$), e o melhor resultado é $\varepsilon=11{,}5$ ($25{,}0\%$ de sucesso, mediana $1{,}8787$); para $\varepsilon$ maiores o sucesso volta a cair ($9{,}0\%$ em $\varepsilon=20$) (Fig.~\ref{fig:p1_f5}, esq., em escala logarítmica). Mesmo nessas aberturas, muitas rodadas chegam ao pico mas param antes de refinar dentro de $\tau=0{,}05$ (classe modal $1{,}94$--$2{,}00$ com $31/100$). No LRS, o sorteio inicial uniforme leva a busca, na maioria das vezes, aos máximos locais de borda criados pelo termo $0{,}01\,x_1x_2$: a moda $0{,}98$ ($44/100$) corresponde a $(6{,}73;\,10)$, e outra parte das rodadas termina em $(-3{,}91;\,-10)$ com $f_5\approx0{,}53$. Todas as medianas ficam em $\approx0{,}9765$ e o sucesso não passa de $13{,}0\%$ para nenhum $\sigma$; ou seja, o resultado depende do ponto inicial cair na bacia do pico gaussiano, e não de $\sigma$ (o valor $\sigma=0{,}2$ da tabela é praticamente um desempate). O GRS, por amostrar todo o domínio, alcança a região do pico com mais frequência que o LRS (mediana $1{,}6076>1{,}437$, isto é, mais da metade das rodadas termina nela), mas só $9{,}0\%$ das rodadas ficam dentro de $\tau$.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{figuras/parte1_f5.png}}
+\caption{F5 (Cosseno-Gaussiana): sensibilidade aos hiperparâmetros (esq., eixo $x$ em escala log) e convergência mediana em $R=100$ rodadas (dir.).}
+\label{fig:p1_f5}
+\end{figure}
+
+\textit{Função 6 (Seno Ponderado).} A superfície tem dezenas de picos de período $0{,}5$, cuja altura cresce com $|x_j|$. Com $\varepsilon=0{,}1$ o HC nem sai do ponto inicial $(-1,-1)$, que já é um máximo local dentro da caixa ($100/100$ rodadas em $f_6=1{,}00$, encerradas após $50$ iterações). Entre $\varepsilon=0{,}3$ e $0{,}5$ ele para no pico vizinho ($f_6\approx2{,}26$); o primeiro sucesso surge em $\varepsilon=0{,}8$ ($21{,}0\%$), e o melhor resultado é $\varepsilon=1{,}5$, com $48{,}0\%$ de sucesso (mediana $5{,}9971$, moda $6{,}22$ em $6/100$ e classe modal $5{,}85$--$6{,}25$ com $63/100$), logo abaixo do critério de $50\%$. Aberturas maiores voltam a piorar ($17{,}0\%$ em $\varepsilon=3{,}0$), como em F4 e F5. O LRS fica, em geral, preso no pico mais próximo do ponto inicial: o sucesso não passa de $10{,}0\%$ e a melhor mediana ($5{,}0563$) ocorre com $\sigma=0{,}9$. O GRS obtém mediana $5{,}2444$, mas apenas $1{,}0\%$ das rodadas fica dentro de $\tau=0{,}25$, já que o topo do pico global ocupa uma área muito pequena do domínio (Fig.~\ref{fig:p1_f6}).
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{figuras/parte1_f6.png}}
+\caption{F6 (Seno Ponderado): sensibilidade aos hiperparâmetros (esq.) e convergência mediana em $R=100$ rodadas (dir.).}
+\label{fig:p1_f6}
+\end{figure}
+
 \subsection{8 rainhas}
 A Tabela~\ref{tab:escalonamento} compara os três escalonamentos de temperatura em 200 execuções cada, com o mesmo $T_0$. O geométrico teve a maior taxa de sucesso; o linear mantém a temperatura alta por tempo demais, de modo que o algoritmo se comporta como um passeio aleatório na maior parte das iterações e muitas vezes esgota as 5000 iterações.
 
@@ -356,9 +397,9 @@ Têmpera Simulada & 188{,}9 $\pm$ 15{,}6 & 167{,}5 & 100 & 0{,}95\\
 \end{figure}
 
 \section{Conclusões}
-\color{red}
-\textbf{[Conclusões da Parte 1 a serem preenchidas.]}
-\color{black}
+Na Parte 1, o desempenho dos três algoritmos dependeu mais da geometria de cada função do que do número de iterações. Para o \textit{Hill Climbing}, a abertura de referência $\varepsilon=0{,}1$ não bastou em nenhuma das seis funções: na Esfera (F1) ela é pequena demais para percorrer o domínio em $1.000$ iterações, e nas funções multimodais o HC só atinge o ótimo quando $\varepsilon$ tem a ordem da distância entre as bacias de atração ($\varepsilon=1{,}1$ em F2, $0{,}9$ em F3 e $1{,}0$ em F4). Partir do limite inferior do domínio torna o HC sensível à posição desse canto: em F5 ele está junto a um máximo local de borda, e só aberturas $\varepsilon\geq10{,}5$, da ordem de metade do domínio, levam ao pico global, com no máximo $25\%$ de sucesso; em F6 o melhor caso ficou em $48\%$ ($\varepsilon=1{,}5$). Em F4, F5 e F6, aberturas acima da ideal voltaram a reduzir o sucesso, evidenciando o compromisso entre explorar o domínio e refinar a solução.
+
+O LRS convergiu com desvios pequenos nas três primeiras funções ($\sigma=0{,}2$, $0{,}05$ e $0{,}4$), mas em F4--F6 nenhum $\sigma<1$ chegou a $50\%$ de sucesso: com passos menores que a distância entre ótimos locais, o resultado passa a depender principalmente de o ponto inicial cair na bacia global. O GRS explora o domínio inteiro rapidamente, mas, sem refinamento local, raramente entra na tolerância (no máximo $9\%$ de sucesso, exceto em F2, em que a bacia principal ocupa grande parte do domínio). A parada antecipada encerrou quase todas as rodadas bem antes de $1.000$ iterações, exceto no HC e no LRS com passos pequenos em F1. Por fim, nas funções multimodais a moda das soluções muitas vezes coincide com um ótimo local (por exemplo, $1{,}44$ no HC e $0{,}98$ no LRS em F5), de modo que o resultado mais frequente precisa ser lido junto com a taxa de sucesso.
 
 Na Parte 2, a Têmpera Simulada mostrou-se adequada ao problema das 8 rainhas. Com uma perturbação local de apenas 56 vizinhos, temperatura inicial calibrada pela piora média ($T_0\approx8{,}14$) e decaimento geométrico, 97{,}5\% das execuções terminaram no ótimo, com mediana de 612 iterações. Encontrar as 92 soluções distintas exigiu 680 execuções e cerca de 645.402 avaliações; o custo é dominado pelas últimas soluções, alcançadas com menor probabilidade, no comportamento típico do problema do colecionador. O escalonamento linear, que mantém a temperatura alta por muito tempo, reduziu a taxa de sucesso para 50\%.
 
@@ -376,6 +417,7 @@ Na comparação da Parte 2.3, o GA não canônico (SBX com $\eta=1$ e mutação 
 \bibitem{b7} D. E. Goldberg, \textit{Genetic Algorithms in Search, Optimization and Machine Learning}. Addison-Wesley, 1989.
 \bibitem{b8} D. H. Ackley, \textit{A Connectionist Machine for Genetic Hillclimbing}. Boston: Kluwer Academic Publishers, 1987.
 \bibitem{b9} F. J. Solis and R. J.-B. Wets, ``Minimization by random search techniques,'' \textit{Mathematics of Operations Research}, vol. 6, no. 1, pp. 19--30, 1981.
+\bibitem{b10} L. A. Rastrigin, \textit{Systems of Extremal Control}. Moscow: Nauka, 1974.
 \end{thebibliography}
 
 \end{document}

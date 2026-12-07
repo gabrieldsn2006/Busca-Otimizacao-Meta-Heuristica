@@ -31,7 +31,7 @@ Este documento lista exclusivamente o que falta implementar, executar, redigir e
 
 ## 3. Implementação e experimentos das Funções 4, 5 e 6 (`parte1/`) — ✅ CONCLUÍDO
 
-> `funcao4.py`, `funcao5.py` e `funcao6.py` criados e executados (`seed=42`); resultados em `parte1/resultados/f4..f6.*` e figuras em `parte1/figuras/parte1_f4..f6.png`. Tolerâncias adotadas: τ = 0,5 (F4), 0,05 (F5) e 0,25 (F6). **Falta apenas copiar os 3 PNGs para `Overleaf/figuras/`.**
+> `funcao4.py`, `funcao5.py` e `funcao6.py` criados e executados (`seed=42`); resultados em `parte1/resultados/f4..f6.*` e figuras em `parte1/figuras/parte1_f4..f6.png`. Tolerâncias adotadas: τ = 0,5 (F4), 0,05 (F5) e 0,25 (F6). PNGs já copiados para `Overleaf/figuras/`.
 
 Criar três scripts individuais em `parte1/`, seguindo exatamente o padrão de `funcao1.py`–`funcao3.py` (chamando `rodar_e_salvar(PROBLEMA, AQUI)` de `parte1/algoritmos.py`):
 
@@ -65,7 +65,7 @@ Criar três scripts individuais em `parte1/`, seguindo exatamente o padrão de `
 
 ---
 
-## 4. Completar o relatório LaTeX (`Overleaf/main.tex`)
+## 4. Completar o relatório LaTeX (`Overleaf/main.tex`) — ✅ CONCLUÍDO (falta só compilar no Overleaf, item 5.3)
 
 Preencher os **4 blocos marcados em vermelho** (`\color{red}...\color{black}`) removendo as marcações de cor, além do resumo/palavras-chave:
 
